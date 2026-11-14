@@ -1,0 +1,184 @@
+kecamatan_code,kecamatan,regency,listings_training,listings_report,listings_live
+31.71.01,Gambir,Kota Administrasi Jakarta Pusat,11,14,16
+31.71.02,Sawah Besar,Kota Administrasi Jakarta Pusat,9,11,13
+31.71.03,Kemayoran,Kota Administrasi Jakarta Pusat,21,25,25
+31.71.04,Senen,Kota Administrasi Jakarta Pusat,6,9,9
+31.71.05,Cempaka Putih,Kota Administrasi Jakarta Pusat,43,50,52
+31.71.06,Menteng,Kota Administrasi Jakarta Pusat,22,24,27
+31.71.07,Tanah Abang,Kota Administrasi Jakarta Pusat,18,20,21
+31.71.08,Johar Baru,Kota Administrasi Jakarta Pusat,10,12,13
+31.72.01,Penjaringan,Kota Administrasi Jakarta Utara,28,33,34
+31.72.02,Tanjung Priok,Kota Administrasi Jakarta Utara,63,72,76
+31.72.03,Koja,Kota Administrasi Jakarta Utara,14,17,18
+31.72.04,Cilincing,Kota Administrasi Jakarta Utara,19,19,19
+31.72.05,Pademangan,Kota Administrasi Jakarta Utara,10,12,12
+31.72.06,Kelapa Gading,Kota Administrasi Jakarta Utara,63,71,73
+31.73.01,Cengkareng,Kota Administrasi Jakarta Barat,70,76,83
+31.73.02,Grogol Petamburan,Kota Administrasi Jakarta Barat,33,37,37
+31.73.03,Taman Sari,Kota Administrasi Jakarta Barat,7,10,11
+31.73.04,Tambora,Kota Administrasi Jakarta Barat,5,5,5
+31.73.05,Kebon Jeruk,Kota Administrasi Jakarta Barat,45,48,49
+31.73.06,Kalideres,Kota Administrasi Jakarta Barat,55,65,67
+31.73.07,Pal Merah,Kota Administrasi Jakarta Barat,12,12,14
+31.73.08,Kembangan,Kota Administrasi Jakarta Barat,85,90,93
+31.74.01,Tebet,Kota Administrasi Jakarta Selatan,33,35,42
+31.74.02,Setiabudi,Kota Administrasi Jakarta Selatan,9,9,12
+31.74.03,Mampang Prapatan,Kota Administrasi Jakarta Selatan,19,20,22
+31.74.04,Pasar Minggu,Kota Administrasi Jakarta Selatan,46,55,59
+31.74.05,Kebayoran Lama,Kota Administrasi Jakarta Selatan,55,57,63
+31.74.06,Cilandak,Kota Administrasi Jakarta Selatan,65,72,85
+31.74.07,Kebayoran Baru,Kota Administrasi Jakarta Selatan,39,42,43
+31.74.08,Pancoran,Kota Administrasi Jakarta Selatan,35,41,41
+31.74.09,Jagakarsa,Kota Administrasi Jakarta Selatan,120,125,138
+31.74.10,Pesanggrahan,Kota Administrasi Jakarta Selatan,28,30,35
+31.75.01,Matraman,Kota Administrasi Jakarta Timur,12,14,15
+31.75.02,Pulogadung,Kota Administrasi Jakarta Timur,57,63,72
+31.75.03,Jatinegara,Kota Administrasi Jakarta Timur,15,15,16
+31.75.04,Kramatjati,Kota Administrasi Jakarta Timur,21,26,28
+31.75.05,Pasar Rebo,Kota Administrasi Jakarta Timur,12,14,15
+31.75.06,Cakung,Kota Administrasi Jakarta Timur,82,90,96
+31.75.07,Duren Sawit,Kota Administrasi Jakarta Timur,99,109,126
+31.75.08,Makasar,Kota Administrasi Jakarta Timur,9,9,12
+31.75.09,Ciracas,Kota Administrasi Jakarta Timur,45,48,54
+31.75.10,Cipayung,Kota Administrasi Jakarta Timur,36,39,47
+32.01.01,Cibinong,Bogor,34,40,49
+32.01.02,Gunungputri,Bogor,58,66,76
+32.01.03,Citeureup,Bogor,4,5,5
+32.01.04,Sukaraja,Bogor,16,22,24
+32.01.05,Babakan Madang,Bogor,17,19,19
+32.01.06,Jonggol,Bogor,24,27,30
+32.01.07,Cileungsi,Bogor,25,29,33
+32.01.08,Cariu,Bogor,0,0,0
+32.01.09,Sukamakmur,Bogor,2,3,3
+32.01.10,Parung,Bogor,7,7,10
+32.01.11,Gunungsindur,Bogor,12,15,17
+32.01.12,Kemang,Bogor,16,22,23
+32.01.13,Bojonggede,Bogor,33,40,41
+32.01.14,Leuwiliang,Bogor,4,5,5
+32.01.15,Ciampea,Bogor,12,13,16
+32.01.16,Cibungbulang,Bogor,21,22,22
+32.01.17,Pamijahan,Bogor,8,8,8
+32.01.18,Rumpin,Bogor,8,12,12
+32.01.19,Jasinga,Bogor,3,5,5
+32.01.20,Parungpanjang,Bogor,4,5,5
+32.01.21,Nanggung,Bogor,0,0,0
+32.01.22,Cigudeg,Bogor,1,1,2
+32.01.23,Tenjo,Bogor,10,16,19
+32.01.24,Ciawi,Bogor,4,5,5
+32.01.25,Cisarua,Bogor,9,11,12
+32.01.26,Megamendung,Bogor,6,9,9
+32.01.27,Caringin,Bogor,4,6,6
+32.01.28,Cijeruk,Bogor,10,13,13
+32.01.29,Ciomas,Bogor,11,16,18
+32.01.30,Dramaga,Bogor,4,6,6
+32.01.31,Tamansari,Bogor,6,7,8
+32.01.32,Klapanunggal,Bogor,6,7,7
+32.01.33,Ciseeng,Bogor,4,6,6
+32.01.34,Rancabungur,Bogor,6,8,8
+32.01.35,Sukajaya,Bogor,0,0,0
+32.01.36,Tanjungsari,Bogor,0,0,0
+32.01.37,Tajurhalang,Bogor,10,11,13
+32.01.38,Cigombong,Bogor,8,13,13
+32.01.39,Leuwisadeng,Bogor,2,2,2
+32.01.40,Tenjolaya,Bogor,0,0,0
+32.16.01,Tarumajaya,Bekasi,39,44,50
+32.16.02,Babelan,Bekasi,14,23,29
+32.16.03,Sukawangi,Bekasi,9,10,10
+32.16.04,Tambelang,Bekasi,5,5,5
+32.16.05,Tambun Utara,Bekasi,18,19,20
+32.16.06,Tambun Selatan,Bekasi,13,17,20
+32.16.07,Cibitung,Bekasi,17,20,21
+32.16.08,Cikarang Barat,Bekasi,5,5,5
+32.16.09,Cikarang Utara,Bekasi,6,7,7
+32.16.10,Karang Bahagia,Bekasi,5,7,7
+32.16.11,Cikarang Timur,Bekasi,5,5,6
+32.16.12,Kedung Waringin,Bekasi,4,4,4
+32.16.13,Pebayuran,Bekasi,1,1,1
+32.16.14,Sukakarya,Bekasi,0,1,1
+32.16.15,Sukatani,Bekasi,11,13,14
+32.16.16,Cabangbungin,Bekasi,0,0,0
+32.16.17,Muaragembong,Bekasi,0,0,0
+32.16.18,Setu,Bekasi,16,21,21
+32.16.19,Cikarang Selatan,Bekasi,20,24,28
+32.16.20,Cikarang Pusat,Bekasi,7,9,9
+32.16.21,Serang Baru,Bekasi,7,12,12
+32.16.22,Cibarusah,Bekasi,5,6,6
+32.16.23,Bojongmangu,Bekasi,0,0,0
+32.71.01,Bogor Selatan,Kota Bogor,20,26,27
+32.71.02,Bogor Timur,Kota Bogor,11,13,14
+32.71.03,Bogor Tengah,Kota Bogor,8,9,9
+32.71.04,Bogor Barat,Kota Bogor,20,24,26
+32.71.05,Bogor Utara,Kota Bogor,13,16,17
+32.71.06,Tanah Sareal,Kota Bogor,22,26,29
+32.75.01,Bekasi Timur,Kota Bekasi,6,7,11
+32.75.02,Bekasi Barat,Kota Bekasi,10,13,20
+32.75.03,Bekasi Utara,Kota Bekasi,40,42,47
+32.75.04,Bekasi Selatan,Kota Bekasi,14,16,18
+32.75.05,Rawalumbu,Kota Bekasi,15,16,17
+32.75.06,Medansatria,Kota Bekasi,44,58,62
+32.75.07,Bantargebang,Kota Bekasi,4,5,5
+32.75.08,Pondokgede,Kota Bekasi,39,42,50
+32.75.09,Jatiasih,Kota Bekasi,15,18,22
+32.75.10,Jatisampurna,Kota Bekasi,21,29,36
+32.75.11,Mustikajaya,Kota Bekasi,7,7,7
+32.75.12,Pondokmelati,Kota Bekasi,7,10,11
+32.76.01,Pancoran Mas,Kota Depok,48,56,77
+32.76.02,Cimanggis,Kota Depok,30,36,45
+32.76.03,Sawangan,Kota Depok,53,63,65
+32.76.04,Limo,Kota Depok,30,32,35
+32.76.05,Sukmajaya,Kota Depok,18,25,26
+32.76.06,Beji,Kota Depok,30,33,37
+32.76.07,Cipayung,Kota Depok,25,28,29
+32.76.08,Cilodong,Kota Depok,32,41,48
+32.76.09,Cinere,Kota Depok,32,35,36
+32.76.10,Tapos,Kota Depok,31,38,42
+32.76.11,Bojongsari,Kota Depok,16,19,19
+36.03.01,Balaraja,Tangerang,7,9,9
+36.03.02,Jayanti,Tangerang,0,0,0
+36.03.03,Tigaraksa,Tangerang,7,10,10
+36.03.04,Jambe,Tangerang,9,13,13
+36.03.05,Cisoka,Tangerang,14,16,17
+36.03.06,Kresek,Tangerang,0,0,0
+36.03.07,Kronjo,Tangerang,0,1,1
+36.03.08,Mauk,Tangerang,4,5,5
+36.03.09,Kemiri,Tangerang,0,0,0
+36.03.10,Sukadiri,Tangerang,6,9,9
+36.03.11,Rajeg,Tangerang,7,8,10
+36.03.12,Pasar Kemis,Tangerang,10,13,14
+36.03.13,Teluknaga,Tangerang,8,8,9
+36.03.14,Kosambi,Tangerang,6,7,7
+36.03.15,Pakuhaji,Tangerang,1,2,2
+36.03.16,Sepatan,Tangerang,23,25,25
+36.03.17,Curug,Tangerang,3,5,7
+36.03.18,Cikupa,Tangerang,16,17,17
+36.03.19,Panongan,Tangerang,8,11,11
+36.03.20,Legok,Tangerang,7,8,9
+36.03.22,Pagedangan,Tangerang,37,46,55
+36.03.23,Cisauk,Tangerang,35,37,41
+36.03.27,Sukamulya,Tangerang,2,3,3
+36.03.28,Kelapa Dua,Tangerang,23,27,37
+36.03.29,Sindang Jaya,Tangerang,12,15,16
+36.03.30,Sepatan Timur,Tangerang,7,11,11
+36.03.31,Solear,Tangerang,8,9,9
+36.03.32,Gunung Kaler,Tangerang,0,0,0
+36.03.33,Mekar Baru,Tangerang,0,0,0
+36.71.01,Tangerang,Kota Tangerang,20,25,26
+36.71.02,Jatiuwung,Kota Tangerang,1,1,1
+36.71.03,Batuceper,Kota Tangerang,6,7,8
+36.71.04,Benda,Kota Tangerang,10,13,13
+36.71.05,Cipondoh,Kota Tangerang,40,44,51
+36.71.06,Ciledug,Kota Tangerang,19,23,23
+36.71.07,Karawaci,Kota Tangerang,17,19,20
+36.71.08,Periuk,Kota Tangerang,7,11,13
+36.71.09,Cibodas,Kota Tangerang,6,7,9
+36.71.10,Neglasari,Kota Tangerang,8,9,9
+36.71.11,Pinang,Kota Tangerang,11,13,17
+36.71.12,Karang Tengah,Kota Tangerang,11,17,17
+36.71.13,Larangan,Kota Tangerang,18,20,21
+36.74.01,Serpong,Kota Tangerang Selatan,38,44,49
+36.74.02,Serpong Utara,Kota Tangerang Selatan,29,32,39
+36.74.03,Pondok Aren,Kota Tangerang Selatan,68,87,105
+36.74.04,Ciputat,Kota Tangerang Selatan,53,59,65
+36.74.05,Ciputat Timur,Kota Tangerang Selatan,37,43,49
+36.74.06,Pamulang,Kota Tangerang Selatan,38,48,61
+36.74.07,Setu,Kota Tangerang Selatan,8,9,12
