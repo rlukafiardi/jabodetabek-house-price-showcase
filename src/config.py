@@ -9,6 +9,7 @@ RAW = STATE / "raw"
 INTERIM = STATE / "interim"
 PROCESSED = STATE / "processed"
 PORTAL_RAW = RAW / "portal"
+FETCH_LOG = RAW / "fetch_log.csv"  # date,url,status for every request of the pipeline: the source of first_seen
 # Reference layers ship with the code (the API image), never with the state
 LAYERS_RAW = DATA / "raw"
 EXTERNAL = DATA / "external"

@@ -27,3 +27,32 @@ def test_fitted_listings_returns_exactly_the_listed_slugs(tmp_path, monkeypatch)
     (tmp_path / "train_slugs.txt").write_text("b-old\nmissing\n", encoding="utf-8")
     with pytest.raises(ValueError, match="1 of the 2 fitted slugs"):
         split.fitted_listings()
+
+
+def test_usable_listings_keeps_the_house_fetched_first(tmp_path, monkeypatch):
+    # "a-new" is the same house as "b-old" and sorts first, but was fetched later; "c-old" and "d-old" are twins fetched before the log began
+    base = {
+        "price": 5,
+        "land_area": 100,
+        "building_area": 80,
+        "district": "X",
+        "city": "Kota Depok",
+        "status": "active",
+        "on_market": True,
+    }
+    rows = [
+        {**base, "slug": "a-new"},
+        {**base, "slug": "b-old"},
+        {**base, "slug": "c-old", "price": 9},
+        {**base, "slug": "d-old", "price": 9},
+    ]
+    pd.DataFrame(rows).assign(
+        created_at=pd.Timestamp("2026-11-02"), lat=-6.4, lon=106.8, bedrooms=3, bathrooms=2, txt_take_over=0
+    ).to_csv(tmp_path / "portal_listings.csv", index=False)
+    (tmp_path / "fetch_log.csv").write_text(
+        "2026-11-09,https://x/unit/a-new,200\n2026-11-09,https://x/unit/c-old,403\n", encoding="utf-8"
+    )
+    monkeypatch.setattr(split, "INTERIM", tmp_path)
+    monkeypatch.setattr(split, "FETCH_LOG", tmp_path / "fetch_log.csv")
+    # b-old was never logged (fetched before the log): earliest; among the unlogged twins the alphabetical slug wins
+    assert list(split.usable_listings().slug) == ["b-old", "c-old"]

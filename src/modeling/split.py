@@ -3,7 +3,7 @@ import sys
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold
 
-from src.config import INTERIM, PROCESSED, STATE
+from src.config import FETCH_LOG, INTERIM, PROCESSED, STATE
 
 JABODETABEK = "Jakarta|Tangerang|Bekasi|Depok|Bogor"
 TEST_SLUGS = PROCESSED / "test_slugs.txt"  # current holdout (v2); gitignored; written once, never regenerated
@@ -22,11 +22,22 @@ DUPLICATE_KEY = ["price", "land_area", "building_area", "district"]
 LAT_RANGE, LON_RANGE = (-6.8, -5.9), (106.4, 107.3)  # Jabodetabek bounding box; coordinates outside it are errors
 
 
+def first_fetched() -> pd.Series:
+    """The day the pipeline first fetched each listing (slug -> ISO date). Listings fetched before the pipeline's log began are absent."""
+    if not FETCH_LOG.exists():  # no pipeline fetch yet: every listing predates the log
+        return pd.Series(dtype=str)
+    log = pd.read_csv(FETCH_LOG, names=["date", "url", "status"])
+    log = log[log.status == 200]
+    return log.assign(slug=log.url.str.rsplit("/", n=1).str[-1]).groupby("slug").date.min()
+
+
 def usable_listings() -> pd.DataFrame:
     df = pd.read_csv(INTERIM / "portal_listings.csv", parse_dates=["created_at"])
     df = df[df.city.str.contains(JABODETABEK) & (df.status == "active") & df.on_market]
-    # the same house listed by several agents: keep the first slug alphabetically
-    df = df.sort_values("slug").drop_duplicates(DUPLICATE_KEY)
+    # the same house listed by several agents: keep the listing fetched first (alphabetical slug breaks ties), so a later crawl
+    # cannot swap a row the model was fitted on; listings fetched before the log began count as earliest ("" sorts first)
+    df = df.assign(fetched=df.slug.map(first_fetched()).fillna(""))
+    df = df.sort_values(["fetched", "slug"]).drop_duplicates(DUPLICATE_KEY).drop(columns="fetched").sort_values("slug")
     df = df[df.lat.between(*LAT_RANGE) & df.lon.between(*LON_RANGE)]
     df = df[(df.bedrooms <= MAX_ROOMS) & (df.bathrooms <= MAX_ROOMS)]
     # take-over ("over kredit") listings quote the fee for taking over a mortgage, not the house value: out of scope
