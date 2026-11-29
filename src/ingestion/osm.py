@@ -4,9 +4,10 @@ import httpx
 import pandas as pd
 
 from src.config import EXTERNAL
+from src.ingestion.contact import user_agent
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
-USER_AGENT = "jabodetabek-house-price (personal non-commercial research; you@example.com)"
+USER_AGENT = "jabodetabek-house-price (personal non-commercial research; {contact})"  # filled by user_agent()
 BBOX = "-6.8,106.4,-5.9,107.3"  # south, west, north, east: covers Jabodetabek
 QUERIES = {
     "stations": f'node["railway"="station"]({BBOX});',
@@ -23,7 +24,7 @@ def fetch_points(query: str) -> pd.DataFrame:
     response = httpx.post(
         OVERPASS_URL,
         data={"data": f"[out:json][timeout:60];{query}out center;"},
-        headers={"User-Agent": USER_AGENT},
+        headers={"User-Agent": user_agent(USER_AGENT)},
         timeout=90,
     )
     response.raise_for_status()

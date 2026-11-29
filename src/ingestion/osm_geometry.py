@@ -9,6 +9,7 @@ import httpx
 from shapely.geometry import LineString, Polygon
 
 from src.config import EXTERNAL
+from src.ingestion.contact import user_agent
 from src.ingestion.osm import OVERPASS_URL, PAUSE_SECONDS, USER_AGENT
 
 SOUTH, WEST, NORTH, EAST = -6.8, 106.4, -5.9, 107.3
@@ -33,7 +34,9 @@ def fetch(filter_: str, bbox: str, kind: str) -> list[dict]:
     query = f"[out:json][timeout:120];{filter_}({bbox});out geom;"
     for wait in (*RETRY_WAITS, None):
         try:
-            response = httpx.post(OVERPASS_URL, data={"data": query}, headers={"User-Agent": USER_AGENT}, timeout=150)
+            response = httpx.post(
+                OVERPASS_URL, data={"data": query}, headers={"User-Agent": user_agent(USER_AGENT)}, timeout=150
+            )
         except httpx.TransportError as error:
             if wait is None:
                 raise

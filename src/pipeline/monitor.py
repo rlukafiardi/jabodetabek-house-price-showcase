@@ -9,16 +9,31 @@ PSI_ALERT = 0.2  # common rule of thumb: below 0.1 stable, above 0.2 a clear shi
 BINS = 10
 
 
-def psi(reference: pd.Series, current: pd.Series) -> float:
-    """Population stability index with bins at the reference deciles (a missing value is its own bin)."""
-    edges = np.unique(np.nanquantile(reference, np.linspace(0, 1, BINS + 1)))
-    edges[0], edges[-1] = -np.inf, np.inf
+def psi_bins(reference: pd.Series, current: pd.Series) -> pd.DataFrame:
+    """Share of the reference and of the current values in each PSI bin: the reference deciles, then "missing" as its own bin."""
+    inner = np.unique(np.nanquantile(reference, np.linspace(0, 1, BINS + 1)))[1:-1]
+    edges = np.concatenate([[-np.inf], inner, [np.inf]])
+    labels = (
+        [
+            f"below {inner[0]:g}",
+            *(f"{lo:g} to below {hi:g}" for lo, hi in zip(inner[:-1], inner[1:], strict=True)),
+            f"{inner[-1]:g} and above",
+        ]
+        if len(inner)
+        else ["all values"]
+    )
 
     def shares(values: pd.Series) -> np.ndarray:
         counts = np.append(np.histogram(values.dropna(), edges)[0], values.isna().sum())
-        return np.clip(counts / max(len(values), 1), 1e-4, None)
+        return counts / max(len(values), 1)
 
-    expected, actual = shares(reference), shares(current)
+    return pd.DataFrame({"bin": [*labels, "missing"], "reference": shares(reference), "current": shares(current)})
+
+
+def psi(reference: pd.Series, current: pd.Series) -> float:
+    """Population stability index over `psi_bins` (shares floored at 1e-4)."""
+    bins = psi_bins(reference, current)
+    expected, actual = (np.clip(bins[c], 1e-4, None) for c in ("reference", "current"))
     return float(np.sum((actual - expected) * np.log(actual / expected)))
 
 

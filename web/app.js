@@ -285,7 +285,9 @@ if (!store.get() && !shared) showWelcome(true);
 
 // ---- the pin
 function setPoint(lat, lon) {
+  const moved = state.point?.lat !== Number(lat.toFixed(6)) || state.point?.lon !== Number(lon.toFixed(6));
   state.point = { lat: Number(lat.toFixed(6)), lon: Number(lon.toFixed(6)) };
+  if (moved) { $("result").replaceChildren(); if (state.step === 3) showStep(1); } // the estimate belongs to the old pin
   $("lat").value = state.point.lat;
   $("lon").value = state.point.lon;
   if (!state.marker) {
@@ -541,19 +543,21 @@ $("form").addEventListener("submit", async (e) => {
   if (Number($("lat").value) !== state.point?.lat || Number($("lon").value) !== state.point?.lon) setPoint(Number($("lat").value), Number($("lon").value)); // Enter in a coordinate field submits before its change event
   if (!state.point) return showResult(el("div", "card error", "Klik peta untuk menaruh pin di lokasi rumah dulu."));
   if (!API_BASE) return showResult(el("div", "card error", "Layanan perkiraan harga belum terhubung. Petanya sudah bisa dipakai; perkiraan harga segera tersedia."));
-  const button = $("submit"), land = Number($("land_area").value);
+  const button = $("submit"), land = Number($("land_area").value), point = state.point;
+  const current = (node) => { if (state.point === point) showResult(node); }; // a new pin while loading: the answer is for the old one
   state.lastBody = requestBody();
   button.disabled = true;
   showResult(el("div", "card", "Memperkirakan…"));
-  const slow = setTimeout(() => showResult(el("div", "card", "Memuat layanan. Permintaan pertama setelah lama tidak dipakai bisa memakan waktu sampai 1 menit, tunggu sebentar…")), SLOW_NOTICE_MS);
+  const slow = setTimeout(() => current(el("div", "card", "Memuat layanan. Permintaan pertama setelah lama tidak dipakai bisa memakan waktu sampai 1 menit, tunggu sebentar…")), SLOW_NOTICE_MS);
   const abort = new AbortController(), timer = setTimeout(() => abort.abort(), REQUEST_TIMEOUT_MS);
   try {
     const response = await fetch(`${API_BASE}/estimate`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(requestBody()), signal: abort.signal });
     const body = await response.json().catch(() => null);
+    if (state.point !== point) return;
     showResult(response.ok ? resultCard(body, land) : el("div", "card error", errorMessage(response.status, body)));
     if (response.ok) showStep(3);
   } catch (error) {
-    showResult(el("div", "card error", error.name === "AbortError" ? "Layanan terlalu lama menjawab. Coba lagi." : "Layanan perkiraan tidak dapat dihubungi. Coba lagi sebentar lagi."));
+    current(el("div", "card error", error.name === "AbortError" ? "Layanan terlalu lama menjawab. Coba lagi." : "Layanan perkiraan tidak dapat dihubungi. Coba lagi sebentar lagi."));
   } finally {
     clearTimeout(slow); clearTimeout(timer); button.disabled = false;
   }

@@ -297,8 +297,39 @@ assert.equal(await sharedPage.$eval("#welcome", (n) => n.hidden), true, "a share
 assert.match(await text(sharedPage, "#result"), /Rp \d+,\d+ – \d+,\d+ miliar/);
 await sharedPage.close();
 
+// a new pin drops the estimate of the old one and returns to step 1
+assert.ok(await page.$("#result .big"), "an estimate is on screen before the new pin");
+await page.evaluate(() => window.__map.jumpTo({ center: [106.8316, -6.1954], zoom: 10.5 }));
+await sleep(2500);
+const menteng = await page.evaluate(() => { const p = window.__map.project([106.8316, -6.1954]); return { x: p.x, y: p.y }; });
+await page.mouse.click(box.x + menteng.x, box.y + menteng.y);
+await sleep(600);
+assert.ok(Math.abs(Number(await page.$eval("#lat", (i) => i.value)) + 6.1954) < 0.02, "the pin moved to the new place");
+assert.equal(await page.$("#result .card"), null, "a new pin removes the old estimate");
+assert.equal(await page.evaluate(() => window.__state.step), 1);
+assert.equal(await page.$eval("#form", (f) => f.hidden), false);
+
+// a pin dropped while an estimate is still loading: the late answer is for the old pin and must not draw
+await page.click("#next1"); // the form still holds the numbers of the first estimate
+await page.evaluate(() => { const real = window.__realFetch = window.fetch; window.fetch = (url, init) => String(url).endsWith("/estimate") ? new Promise((r) => setTimeout(r, 6000)).then(() => real(url, init)) : real(url, init); });
+const dropPin = async (lon, lat) => {
+  await page.evaluate((c) => window.__map.jumpTo({ center: c, zoom: 10.5 }), [lon, lat]);
+  await sleep(2500);
+  const p = await page.evaluate((c) => { const q = window.__map.project(c); return { x: q.x, y: q.y }; }, [lon, lat]);
+  await page.mouse.click(box.x + p.x, box.y + p.y);
+  await sleep(300);
+  assert.ok(Math.abs(Number(await page.$eval("#lon", (i) => i.value)) - lon) < 0.05, "the pin moved while the request was loading");
+};
+await page.click("#submit");
+await dropPin(106.6, -6.3);
+await sleep(5000); // the delayed answer is back by now
+assert.equal(await page.$("#result .card"), null, "an answer for the old pin must not draw after a new pin");
+assert.notEqual(await page.evaluate(() => window.__state.step), 3);
+assert.equal(await page.$eval("#submit", (b) => b.disabled), false, "the submit button is usable again");
+
+await page.evaluate(() => { window.fetch = window.__realFetch; });
+
 // refusals: the form stops coordinates outside the area; a point in the sea is refused by the API in Indonesian
-await page.click("#result .actions .ghost"); // "Ubah data" returns to step 2
 await page.click('#steps [data-step="1"]');
 await page.$eval("details.coords", (d) => { d.open = true; });
 await page.$eval("#lat", (i) => { i.value = ""; }); await page.type("#lat", "-6.85");
@@ -325,6 +356,30 @@ assert.equal(await phone.$eval("#open-estimate", (b) => getComputedStyle(b).disp
 const sheet = await phone.$eval("#estimate", (n) => { const r = n.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, inner: window.innerHeight }; });
 assert.ok(sheet.top >= 0 && sheet.bottom <= sheet.inner + 1, `the estimate sheet does not fit: ${JSON.stringify(sheet)}`);
 await shot(phone, "7-phone-estimate");
+
+// phone: an estimate, then a tap on another place removes it and returns to step 1
+const tapMap = async (lon, lat) => {
+  await phone.evaluate((c) => window.__map.jumpTo({ center: c, zoom: 10.5 }), [lon, lat]);
+  await sleep(2500);
+  const top = await phone.$eval("#estimate", (n) => n.getBoundingClientRect().top);
+  const xy = await phone.evaluate((c, y) => { const q = window.__map.getCenter(); const p = window.__map.project([c[0], c[1]]); return { x: p.x, y: Math.max(20, Math.min(p.y, y)), q: q.lat }; }, [lon, lat], top - 20);
+  await phone.touchscreen.tap(xy.x, xy.y);
+  await sleep(600);
+  return top;
+};
+const sheetTop = await tapMap(106.8106, -6.2615);
+assert.ok(sheetTop > 60, `no map visible above the sheet: ${sheetTop}`);
+const phonePin = await phone.evaluate(() => JSON.stringify(window.__state.point));
+assert.notEqual(phonePin, "null", "a tap above the sheet places the pin");
+await phone.click("#next1");
+await phone.type("#land_area", "150"); await phone.type("#building_area", "200"); await phone.type("#bedrooms", "4"); await phone.type("#bathrooms", "3");
+await phone.click("#submit");
+await phone.waitForFunction(() => document.querySelector("#result .big"), { timeout: 90000 });
+await tapMap(106.6, -6.3);
+assert.notEqual(await phone.evaluate(() => JSON.stringify(window.__state.point)), phonePin, "the second tap moved the pin");
+assert.equal(await phone.$("#result .card"), null, "a new pin removes the old estimate on a phone");
+assert.equal(await phone.evaluate(() => window.__state.step), 1);
+await shot(phone, "7b-phone-new-pin");
 
 await browser.close();
 assert.deepEqual(problems, [], problems.join("\n"));

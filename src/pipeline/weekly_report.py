@@ -9,6 +9,7 @@ import sys
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 from src.analysis.html_report import (
     BLUE,
@@ -26,7 +27,7 @@ from src.analysis.html_report import (
 from src.config import ROOT
 from src.modeling.dataset import load_usable
 from src.modeling.ensemble import MODEL_FEATURES, add_words, fit_predict
-from src.pipeline.monitor import PSI_ALERT, drift_table, psi
+from src.pipeline.monitor import PSI_ALERT, drift_table, psi, psi_bins
 
 REPORT = ROOT / "reports" / "weekly_report.html"
 ERROR_ALERT = 0.251  # top of the holdout interval for the median error (20.9 to 25.1%)
@@ -38,6 +39,7 @@ MIN_N, MIN_CITY_N = (
 )  # cumulative error is only judged on this many new listings (monthly error swings about 3 points on 150-265)
 SIMULATE_CUTOFF = "2026-07-01"
 NOT_DRIFT_FEATURES = ["age_days"]  # measured from today, so it always drifts
+HIST_MIN, HIST_MAX = 4, 6  # histograms: every feature over the PSI alert, at least the top 4 and at most 6
 
 
 def weekly_table(new: pd.DataFrame, date_col: str) -> pd.DataFrame:
@@ -162,6 +164,49 @@ def drift_figure(drift: pd.DataFrame) -> go.Figure:
     return styled(fig, "Input drift: the twelve features that moved most", height=420)
 
 
+def drift_histograms(reference: pd.DataFrame, new: pd.DataFrame, drift: pd.DataFrame) -> go.Figure:
+    """The PSI bins of the features that moved most, training against new: the bars are the shares PSI is computed from."""
+    top = drift[drift.feature.isin(reference.columns)]
+    top = top.head(min(max(int((top.psi > PSI_ALERT).sum()), HIST_MIN), HIST_MAX))
+    rows = -(-len(top) // 2)
+    titles = [
+        f"{r.feature}: PSI {r.psi:.2f}"
+        + (f", blank {r.missing_ref:.0%} to {r.missing_now:.0%}" if abs(r.missing_ref - r.missing_now) > 0.05 else "")
+        for r in top.itertuples()
+    ]
+    fig = make_subplots(rows=rows, cols=2, subplot_titles=titles, vertical_spacing=0.18 / rows * 2)
+    for i, feature in enumerate(top.feature):
+        bins = psi_bins(reference[feature], new[feature])
+        many = len(bins) > 6  # a continuous feature: number the bins, the hover text has the range
+        ticks = [str(k + 1) if many and b != "missing" else b for k, b in enumerate(bins.bin)]
+        for name, col, colour in (("training", "reference", GREY), ("new", "current", BLUE)):
+            fig.add_trace(
+                go.Bar(
+                    x=ticks,
+                    y=bins[col] * 100,
+                    customdata=bins.bin,
+                    name=name,
+                    marker_color=colour,
+                    showlegend=i == 0,
+                    hovertemplate="%{customdata}: %{y:.1f}%<extra>" + name + "</extra>",
+                ),
+                row=i // 2 + 1,
+                col=i % 2 + 1,
+            )
+        if many:
+            fig.update_xaxes(title_text="bin (training deciles, 1 = lowest)", row=i // 2 + 1, col=i % 2 + 1)
+    fig.update_layout(barmode="group", bargap=0.2)
+    fig.update_yaxes(title_text="share of listings (%)", col=1)
+    fig.update_annotations(font=dict(size=12))
+    fig = styled(
+        fig,
+        "Input drift: where the moved features changed (the bins PSI is computed from)",
+        height=320 * rows + 130,
+        legend=True,
+    )
+    return fig.update_layout(margin=dict(t=120), legend=dict(y=1.0 + 0.04 * (2 / rows)))
+
+
 def city_mix_figure(reference: pd.DataFrame, new: pd.DataFrame) -> go.Figure:
     mix = pd.DataFrame(
         {"training": reference.city.value_counts(normalize=True), "new": new.city.value_counts(normalize=True)}
@@ -240,6 +285,7 @@ def build_report(
         "error": error_figure(weekly),
         "city_bias": city_bias_figure(by_city),
         "drift": drift_figure(drift),
+        "hist": drift_histograms(reference, new, drift),
         "mix": city_mix_figure(reference, new),
     }
     if pngs:
@@ -271,8 +317,9 @@ def build_report(
         ),
         section(
             "Input drift",
-            "PSI compares each feature in the new listings with the training rows; the table lists the missing share too.",
-            plot["drift"] + plot["mix"] + table_html(drift.head(15).round(3)),
+            "PSI compares each feature in the new listings with the training rows; the table lists the missing share too. "
+            'The histograms show the bins behind the biggest PSI values: a tall "missing" bar means the field is filled in more or less often, not that the values moved.',
+            plot["drift"] + plot["hist"] + plot["mix"] + table_html(drift.head(15).round(3)),
         ),
         section(
             "Thresholds",
