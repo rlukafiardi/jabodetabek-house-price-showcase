@@ -3,20 +3,20 @@ name = "jabodetabek-house-price"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "geopandas>=1.2.0",
-    "h3>=4.5.0",
-    "httpx>=0.28.1",
-    "kaleido>=1.5.0",
+    "geopandas>=1.2.1",
+    "h3>=4.5.1",
+    "httpx>=0.29.0",
+    "kaleido>=1.5.2",
     "lightgbm>=4.7.0",
-    "numpy>=2.5.4",
-    "pandas>=3.1.0",
-    "plotly>=7.1.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.3.0",
     "rasterio>=1.5.2",
-    "scikit-learn>=1.9.1",
+    "scikit-learn>=1.10.0",
     "scipy>=1.18.1",
     "selectolax>=1.0.2",
     "shapely>=2.2.0",
-    "xgboost>=3.4.1",
+    "xgboost>=3.5.0",
 ]
 
 [dependency-groups]
@@ -24,8 +24,8 @@ dev = [
     "pytest>=9.2.0",
 ]
 serving = [
-    "fastapi>=0.162.0",
-    "uvicorn>=0.54.0",
+    "fastapi>=0.168.4",
+    "uvicorn>=0.58.0",
 ]
 
 [tool.ruff]
